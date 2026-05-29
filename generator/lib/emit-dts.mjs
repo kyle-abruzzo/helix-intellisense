@@ -97,6 +97,11 @@ export function emitDts(model) {
   }
   out.push("");
 
+  if (model.dtsExtra) {
+    out.push(model.dtsExtra.replace(/\n$/, ""));
+    out.push("");
+  }
+
   if (model.helix.length) {
     out.push("  namespace Helix {");
     for (const ns of model.helix) {

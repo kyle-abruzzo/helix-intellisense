@@ -14,6 +14,7 @@ IntelliSense, diagnostics, annotations and auto-completion for **[Helix](https:/
   - **10 structs** (`Vector`, `Rotator`, `Quat`, `Transform`, `Color`, …) with constructors and constants.
   - **19 enums** (`LightType`, `TraceMode`, `CollisionChannel`, …).
   - Global "shortcut" functions (`GetAllPlayers`, `GetEntityCoords`, …).
+  - The scripting runtime: events (`RegisterServerEvent`, `TriggerClientEvent`, …), callbacks, `exports`, and the `Events`/`Client`/`Server`/`Game` namespaces.
 - **TypeScript / JavaScript** ambient types (`helix.d.ts`), including the `Helix.*` HelixJS namespace (`Helix.Player`, `Helix.Database`, `Helix.WebUI`, …).
 - **Zero-config**: when a Helix project is detected (a `Content/Script` folder or any `.lua` file), the Lua language server and TS/JS service are configured automatically.
 - **Snippets** for common patterns: timers, player iteration, actor spawning.

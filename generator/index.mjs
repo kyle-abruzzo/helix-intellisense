@@ -12,6 +12,7 @@ import {
 import { emitDts } from "./lib/emit-dts.mjs";
 import { deDash } from "./lib/util.mjs";
 import { STRUCT_FIELDS, UE_ALIASES } from "./overlay/overlay.mjs";
+import { RUNTIME_LUA, RUNTIME_DTS } from "./overlay/runtime.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -120,6 +121,7 @@ for (const c of classes) {
 const model = {
   classes, globals, structs, enums, helix, aliasMap, stubTypes,
   structFields: STRUCT_FIELDS,
+  dtsExtra: RUNTIME_DTS,
 };
 
 sanitize(model);
@@ -144,6 +146,7 @@ writeFileSync(join(luaDir, "globals.lua"), emitGlobals(globals));
 writeFileSync(join(luaDir, "structs.lua"), emitStructs(structs, STRUCT_FIELDS));
 writeFileSync(join(luaDir, "enums.lua"), emitEnums(enums));
 writeFileSync(join(luaDir, "aliases.lua"), emitAliasesAndStubs(aliasMap, stubTypes));
+writeFileSync(join(luaDir, "runtime.lua"), RUNTIME_LUA);
 writeFileSync(join(tsDir, "helix.d.ts"), emitDts(model));
 writeFileSync(join(__dirname, "api-model.json"), JSON.stringify(model, null, 2));
 

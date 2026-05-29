@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.2] - 2026-05-29
+
+- Add the scripting runtime layer: event system (RegisterClientEvent,
+  RegisterServerEvent, TriggerClientEvent, TriggerServerEvent,
+  TriggerLocalClientEvent, TriggerLocalServerEvent, BroadcastEvent),
+  callbacks (RegisterCallback, TriggerCallback), exports, LoadClass.
+- Add the global namespaces: Events, Client, Server, Game, Package, World,
+  Console, Chat, Render.
+- Add snippets for events, game events, callbacks, and exports.
+
 ## [0.1.1] - 2026-05-29
 
 - Parser now handles H4 (`####`) method headings and non-backticked method

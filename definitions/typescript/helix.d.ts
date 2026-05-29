@@ -2818,6 +2818,30 @@ declare global {
    */
   function GetDistanceBetweenActors(Actor1: AActor, Actor2: AActor): number | null;
 
+  function RegisterClientEvent(name: string, callback: (...args: any[]) => void): void;
+  function RegisterServerEvent(name: string, callback: (...args: any[]) => void): void;
+  function TriggerClientEvent(controller: APlayerController, name: string, ...args: any[]): void;
+  function TriggerLocalClientEvent(name: string, ...args: any[]): void;
+  function TriggerServerEvent(name: string, ...args: any[]): void;
+  function TriggerLocalServerEvent(name: string, ...args: any[]): void;
+  function BroadcastEvent(name: string, ...args: any[]): void;
+  function TriggerCallback(name: string, callback: (...args: any[]) => void, ...args: any[]): void;
+  function RegisterCallback(name: string, callback: (source: APlayerController, ...args: any[]) => any): void;
+  function LoadClass(path: string): any;
+  const exports: {
+    (packageName: string, exportName: string, callback: (...args: any[]) => any): void;
+    [packageName: string]: any;
+  };
+  const Events: { Subscribe(eventName: string, callback: (...args: any[]) => void): void;[key: string]: any };
+  const Client: { GetLocalPlayer(): APlayerController;[key: string]: any };
+  const Server: { [key: string]: any };
+  const Game: { [key: string]: any };
+  const Package: { [key: string]: any };
+  const World: { [key: string]: any };
+  const Console: { [key: string]: any };
+  const Chat: { [key: string]: any };
+  const Render: { [key: string]: any };
+
   namespace Helix {
     /**
      * Helix.Database provides Sequelize-based database access. Connect to MySQL (or other supported dialects), define models, sync schema, and run create/find/update/remove and raw SQL.

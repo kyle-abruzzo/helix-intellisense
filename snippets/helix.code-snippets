@@ -47,6 +47,57 @@
     ],
     "description": "Spawn an actor into the world"
   },
+  "Helix: Register server event": {
+    "scope": "lua",
+    "prefix": "hxserverevent",
+    "body": [
+      "RegisterServerEvent('${1:eventName}', function(${2:controller}, $3)",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Listen for a server-side event"
+  },
+  "Helix: Register client event": {
+    "scope": "lua",
+    "prefix": "hxclientevent",
+    "body": [
+      "RegisterClientEvent('${1:eventName}', function($2)",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Listen for a client-side event"
+  },
+  "Helix: Register game event": {
+    "scope": "lua",
+    "prefix": "hxgameevent",
+    "body": [
+      "RegisterServerEvent('HEvent:${1|PlayerLoggedIn,PlayerUnloaded,PlayerReady,PlayerPossessed,PlayerUnPossessed,PawnReady,HealthChanged,Death,WeaponEquipped,WeaponUnequipped,EnteredVehicle,ExitedVehicle,VoiceStateChanged|}', function(${2:Player})",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Listen for a built-in Helix game event"
+  },
+  "Helix: Register callback": {
+    "scope": "lua",
+    "prefix": "hxregcallback",
+    "body": [
+      "RegisterCallback('${1:name}', function(source$2)",
+      "\t$0",
+      "\treturn ${3:result}",
+      "end)"
+    ],
+    "description": "Register a server-side callback"
+  },
+  "Helix: Register export": {
+    "scope": "lua",
+    "prefix": "hxexport",
+    "body": [
+      "exports('${1:packageName}', '${2:exportName}', function($3)",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Expose a function to other packages"
+  },
   "Helix: HelixJS player health": {
     "scope": "javascript,typescript",
     "prefix": "hxonhealth",
