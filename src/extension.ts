@@ -2,7 +2,7 @@ import * as vscode from "vscode";
 import * as path from "path";
 import * as fs from "fs";
 
-const LUA_LIB_MARKER = "helix-intellisense";
+const LUA_LIB_MARKER = "helix-script-intellisense";
 const API_DOCS_URL = "https://docs.helixgame.com/api/";
 
 export function activate(context: vscode.ExtensionContext): void {

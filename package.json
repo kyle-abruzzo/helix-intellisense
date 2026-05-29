@@ -1,9 +1,9 @@
 {
-  "name": "helix-intellisense",
-  "displayName": "Helix (Hypersonic) IntelliSense",
+  "name": "helix-script-intellisense",
+  "displayName": "Helix Script IntelliSense (Lua & TypeScript)",
   "description": "IntelliSense, diagnostics, annotations and auto-completion for Helix (helixgame.com) scripting in Lua and TypeScript/JavaScript. Not authored, published, sponsored, nor endorsed by Hypersonic Laboratories.",
   "version": "0.1.0",
-  "publisher": "kyle-abruzzo",
+  "publisher": "KyleAbruzzo",
   "license": "MIT",
   "icon": "images/icon.png",
   "engines": {
