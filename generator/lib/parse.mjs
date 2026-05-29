@@ -3,35 +3,56 @@ import {
   parseType, linkToFileBase,
 } from "./util.mjs";
 
-function* iterateBlocks(body) {
+function collectSections(body) {
   const lines = body.split(/\r?\n/);
-  let cat = null;
+  const sections = [];
   let cur = null;
-  let buf = [];
+  let inFence = false;
   for (const line of lines) {
-    const h2 = line.match(/^##\s+(.*)$/);
-    const h3 = line.match(/^###\s+(.*)$/);
-    if (h2) {
-      if (cur) { cur.lines = buf; yield cur; cur = null; buf = []; }
-      cat = stripMd(stripHtml(h2[1])).replace(/[^\x00-\x7F]/g, "").trim();
-      continue;
+    if (/^```/.test(line)) inFence = !inFence;
+    const h = inFence ? null : line.match(/^(#{2,4})\s+(.*)$/);
+    if (h) {
+      if (cur) sections.push(cur);
+      cur = { level: h[1].length, heading: h[2].trim(), lines: [] };
+    } else if (cur) {
+      cur.lines.push(line);
     }
-    if (h3) {
-      if (cur) { cur.lines = buf; yield cur; }
-      cur = { heading: h3[1].trim(), category: cat };
-      buf = [];
-      continue;
-    }
-    if (cur) buf.push(line);
   }
-  if (cur) { cur.lines = buf; yield cur; }
+  if (cur) sections.push(cur);
+  return sections;
+}
+
+function isMethodHeading(heading, lines) {
+  const h = stripHtml(heading).trim();
+  if (h.startsWith("`")) return true;
+  if (/\(.*\)/.test(h)) return true;
+  const bare = h.replace(/`/g, "").trim();
+  if (/^[A-Za-z_]\w*$/.test(bare)) {
+    const hasExample = lines.some((l) => /^```/.test(l));
+    const hasBullet = lines.some((l) => /^\s*-\s+/.test(l));
+    return hasExample || hasBullet;
+  }
+  return false;
+}
+
+function cleanCategory(text) {
+  return stripMd(stripHtml(text)).replace(/[^\x00-\x7F]/g, "").trim();
+}
+
+function* iterateBlocks(body) {
+  let cat = null;
+  for (const sec of collectSections(body)) {
+    if (sec.level === 2 || !isMethodHeading(sec.heading, sec.lines)) {
+      cat = cleanCategory(sec.heading);
+      continue;
+    }
+    yield { heading: sec.heading, category: cat, lines: sec.lines };
+  }
 }
 
 function parseHeading(heading) {
   const rawHeading = stripHtml(heading).trim();
-  const isCode = rawHeading.startsWith("`");
-  let h = rawHeading.replace(/`/g, "").trim();
-  if (!isCode && !/\(.*\)/.test(h)) return { name: null, inlineParams: null };
+  const h = rawHeading.replace(/`/g, "").trim();
   const call = h.match(/^([A-Za-z_][\w.]*)\s*\((.*)\)\s*$/);
   if (call) {
     const full = call[1];

@@ -188,6 +188,12 @@ function Actor:SetActorHiddenInGame() end
 ---@class Animation
 Animation = {}
 
+---Plays the specificed animation or animation montage on a Target Actor with parameters.
+function Animation.Play() end
+
+---Stops the animation being played on the TargetActor.
+function Animation.Stop() end
+
 ---Billboard spawns a 2D sprite in 3D space that always faces the camera. This is commonly used for markers, indicators, floating icons, or simple world labels. The billboard can be screen-size scaled or world-size scaled and can be textured using any valid sprite or texture asset
 ---@class Billboard : Actor
 Billboard = {}
@@ -220,6 +226,70 @@ function Billboard:SetOpacityMaskRefVal(arg1, Range, RefVal) end
 ---HELIX Cables are composed primarily of two Unreal Engine components: a [Cable](https://docs.unrealengine.com/en-US/API/Plugins/CableComponent/UCableComponent/index.html) and a [PhysicsConstraint](https://docs.unrealengine.com/en-US/InteractiveExperiences/Physics/Constraints/ConstraintsBlueprints/index.html). The first is used for visual purposes only and the second one gives the effective physical effects that are applied to each end of the Cable.
 ---@class Cable
 Cable = {}
+
+---Attaches the start of a cable to another actor
+---@param TargetActor any
+---@param RelativeLocation any
+---@param Socket any
+---@return boolean
+function Cable:AttachStartTo(TargetActor, RelativeLocation, Socket) end
+
+---Attaches the end of a cable to another actor
+---@param TargetActor any
+---@param RelativeLocation any
+---@param Socket any
+function Cable:AttachEndTo(TargetActor, RelativeLocation, Socket) end
+
+---Detaches the end of the cable from the actor
+function Cable:DetachEnd() end
+
+---Detaches the start of the cable from the actor
+function Cable:DetachStart() end
+
+---Sets the cable settings, like length
+---@param Length any
+---@param Segments any
+---@param SolverIterations any
+function Cable:SetCableSettings(Length, Segments, SolverIterations) end
+
+---Sets the vector of force to be applied to all particles in the cable
+---@param Force any
+---@param GravityScale any
+function Cable:SetForces(Force, GravityScale) end
+
+---Sets the angular limits for the cable
+---@param Swing1Motion any
+---@param Swing2Motion any
+---@param TwistMotion any
+---@param Swing1LimitAngle any
+---@param Swing2LimitAngle any
+---@param TwistLimitAngle any
+function Cable:SetAngularLimits(Swing1Motion, Swing2Motion, TwistMotion, Swing1LimitAngle, Swing2LimitAngle, TwistLimitAngle) end
+
+---Sets the linear limits for the cable
+---@param XMotion any
+---@param YMotion any
+---@param ZMotion any
+---@param Limit any
+---@param Restitution any
+---@param bUseSoftConstraint any
+---@param Stiffness any
+---@param Damping any
+function Cable:SetLinearLimits(XMotion, YMotion, ZMotion, Limit, Restitution, bUseSoftConstraint, Stiffness, Damping) end
+
+---Sets the rendering settings for the cable
+---@param Width any
+---@param NumberOfSides any
+---@param TileMaterial any
+function Cable:SetRenderingSettings(Width, NumberOfSides, TileMaterial) end
+
+---Gets the actor that the start of the cable is attached to
+---@return Actor
+function Cable:GetAttachedStartTo() end
+
+---Gets the component referenced that the end of the cable is attached to
+---@return FComponentReference
+function Cable:GetAttachedEndTo() end
 
 ---PlayerController is the class responsible for handling player input and possessing pawns. It acts as the bridge between the player's inputs (keyboard, mouse, gamepad) and the game world, processing input events, managing the HUD, camera control, and interacting with possessed pawns or characters. Controllers exist independently of pawns and can be reassigned dynamically.
 ---@class Controller : Actor
@@ -815,8 +885,139 @@ function HVehicle:SetBrakeInput(value) end
 
 ---Sets the handbrake state for the vehicle.
 ---@param enabled any
+function HVehicle:SetHandBrakeInput(enabled) end
+
+---Sets the horn state for the vehicle.
 ---@param state any
-function HVehicle:SetHandBrakeInput(enabled, state) end
+function HVehicle:Horn(state) end
+
+---Holds the engine starter for a specified duration.
+---@param startTime? any
+function HVehicle:HoldStarter(startTime) end
+
+---Releases the engine starter.
+function HVehicle:ReleaseStarter() end
+
+---Stops the engine.
+function HVehicle:StopEngine() end
+
+---Sets the engine health.
+---@param arg1 any
+function HVehicle:SetEngineHealth(arg1) end
+
+---Gets the engine/vehicle health.
+---@return number|any
+function HVehicle:GetEngineHealth() end
+
+---Adds fuel to the vehicle’s current fuel level.
+---@param arg1 any
+function HVehicle:AddFuel(arg1) end
+
+---Sets the fuel level of the vehicle.
+---@param arg1 any
+function HVehicle:SetFuel(arg1) end
+
+---Gets the current fuel ratio of the vehicle.
+---@return any
+function HVehicle:GetFuelRatio() end
+
+---Returns if the vehicle is currently in reverse gear.
+---@return any
+function HVehicle:IsInReverse() end
+
+---Gets the normalized engine RPM.
+---@return any
+function HVehicle:GetRPMRatio() end
+
+---Returns the total number of wheels on the vehicle.
+---@return any
+function HVehicle:GetNumberOfWheels() end
+
+---Returns how many wheels are currently touching the ground.
+---@return any
+function HVehicle:GetNumberOfWheelsTouchingGround() end
+
+---Returns how many drive wheels are drive wheels and touching the ground.
+---@return any
+function HVehicle:GetNumberOfDriveWheelsTouchingGround() end
+
+---Returns the mass per wheel.
+---@return any
+function HVehicle:GetMassPerWheel() end
+
+---Returns whether the vehicle is currently braking.
+---@return any
+function HVehicle:IsBraking() end
+
+---Controls whether the vehicle is allowed to go to sleep (physics idle).
+---@param enabled any
+function HVehicle:SetCanSleep(enabled) end
+
+---Forces the vehicle into or out of sleeping state.
+---@param enabled any
+function HVehicle:SetSleeping(enabled) end
+
+---Applies airborne physics behavior once (used when the vehicle is in the air).
+function HVehicle:ApplyAirbornePhysics() end
+
+---Returns the vehicle’s setup data.
+---@return UModularVehicleData|any
+function HVehicle:GetSetup() end
+
+---Returns the wheels on the vehicle.
+---@return any
+function HVehicle:GetWheels() end
+
+---Updates vehicle components with additional wheels.
+---@param additionalWheels any
+function HVehicle:UpdateComponents(additionalWheels) end
+
+---Requests a direct move towards a velocity (AI/navigation helper).
+---@param moveVelocity any
+---@param forceMaxSpeed? any
+function HVehicle:RequestDirectMove(moveVelocity, forceMaxSpeed) end
+
+---Requests movement through a new move input vector (AI/navigation helper).
+---@param inputVector any
+function HVehicle:RequestPathMove(inputVector) end
+
+---Stops applying further movement (usually zeroes acceleration).
+function HVehicle:StopActiveMovement() end
+
+---Stops movement immediately but continues following the current navigation path.
+function HVehicle:StopMovementKeepPathing() end
+
+---Sets replicated cosmetic data on the server.
+---@param data any
+function HVehicle:SetCosmeticDataOnServer(data) end
+
+---Whether the vehicle is considered flying.
+---@return any
+function HVehicle:IsFlying() end
+
+---Whether the vehicle is falling.
+---@return any
+function HVehicle:IsFalling() end
+
+---Whether the vehicle is moving on the ground.
+---@return any
+function HVehicle:IsMovingOnGround() end
+
+---Whether the vehicle is swimming (moving through fluid).
+---@return any
+function HVehicle:IsSwimming() end
+
+---Whether the nav movement considers the vehicle “crouching” (rare for vehicles, but exposed).
+---@return any
+function HVehicle:IsCrouching() end
+
+---Gets the current velocity used by nav movement.
+---@return any
+function HVehicle:GetVelocityForNavMovement() end
+
+---Gets the maximum speed used for navigation.
+---@return any
+function HVehicle:GetMaxSpeedForNavMovement() end
 
 ---Sets the right indicator/blinker state.
 ---@param arg1 any
@@ -824,20 +1025,59 @@ function HVehicle:SetRightIndicator(arg1) end
 
 ---Sets the left indicator/blinker state.
 ---@param arg1 any
----@param arg2 any
+function HVehicle:SetLeftIndicator(arg1) end
+
+---Sets the reverse light state.
+---@param arg1 any
+function HVehicle:SetReverseLight(arg1) end
+
+---Sets the red light intensity (e.g. emergency light).
 ---@param Value any
+function HVehicle:SetRedLightIntensity(Value) end
+
+---Sets overall light emissive strength.
 ---@param Value any
+function HVehicle:SetLightsEmissiveStrength(Value) end
+
+---Sets indicator light intensity.
 ---@param Value any
+function HVehicle:SetIndicatorLightsIntensity(Value) end
+
+---Sets indicator blink animation speed.
 ---@param Value any
+function HVehicle:SetIndicatorAnimationSpeed(Value) end
+
+---Sets the hazard lights state.
 ---@param NewState any
----@param arg3 any
----@param arg4 any
----@param arg5 any
+function HVehicle:SetHazardLight(NewState) end
+
+---Sets the brake light state manually.
+---@param arg1 any
+function HVehicle:SetBrakeLight(arg1) end
+
+---Toggles the siren state if a siren component is present.
+---@param arg1 any
+function HVehicle:SetSirenState(arg1) end
+
+---Sets siren light emission strength.
+---@param arg1 any
+function HVehicle:SetSirenEmissionStrength(arg1) end
+
+---Sets the siren red color.
 ---@param NewColor any
+function HVehicle:SetSirenRedColor(NewColor) end
+
+---Sets the siren blue color.
 ---@param NewColor any
+function HVehicle:SetSirenBlueColor(NewColor) end
+
+---Sets the siren base color.
 ---@param NewColor any
+function HVehicle:SetSirenBaseColor(NewColor) end
+
+---Sets the siren animation speed.
 ---@param Speed any
-function HVehicle:SetLeftIndicator(arg1, arg2, Value, Value, Value, Value, NewState, arg3, arg4, arg5, NewColor, NewColor, NewColor, Speed) end
+function HVehicle:SetSirenAnimationSpeed(Speed) end
 
 ---Weapons are entities with firing, reloading and aiming functionalities They are fully customizable, all pieces of the weapon can be changed with immense possibility of creation
 ---@class HWeapon : Actor
@@ -1573,6 +1813,33 @@ Trigger = {}
 ---@class WebUI
 WebUI = {}
 
+---Brings the interface to the top of the UI stack
+function WebUI:BringToFront() end
+
+---Sets the Z-Index for the UI in the stack
+---@param order number
+function WebUI:SetStackOrder(order) end
+
+---Sets what type of input the UI receives
+---@param arg1 any
+---@param arg2 any
+---@param arg3 any
+function WebUI:SetInputMode(arg1, arg2, arg3) end
+
+---Registers a Lua event by name with args
+---@param eventName string
+---@param function_ function
+---@param callback any optional
+function WebUI:RegisterEventHandler(eventName, function_, callback) end
+
+---Sends an event by name to JS with args through message events
+---@param eventName string
+---@param payload any
+function WebUI:SendEvent(eventName, payload) end
+
+---Deactivates and destroys the WebUI Instance
+function WebUI:Destroy() end
+
 ---The Widget class lets Lua scripts spawn User Widgets (Blueprint classes) or native Unreal Widgets and then manipulate them exactly as you would in Blueprints. It is the building‑block for creating 2‑D user interfaces in‑game.
 ---@class Widget
 Widget = {}
@@ -1627,6 +1894,80 @@ function Widget:GetBlueprintPropertyValue() end
 ---Xray is a static class that provides methods to manipulate and hook into the native Xray system used to outline actors in the game world. It provides detection, highlighting, and selection of actors with customizable outline colors and intensities. Xray listeners can be implemented to facilitate gameplay features, such as showing UI during Xray interactions.
 ---@class Xray
 Xray = {}
+
+---Registers a listener for generic Xray events that triggers when any actor's X-ray state changes
+---@param cb function Callback function with parameters (Instigator: [AHPlayerController](./controller.md), Target: [AActor](./actor.md), State: [XrayState](../global-variables/enums.md#xraystate))
+---@return boolean true if listener was registered successfully
+function Xray:RegisterListener(cb) end
+
+---Removes all registered Xray listeners
+---@return boolean true if listeners were cleared successfully
+function Xray:RemoveListeners() end
+
+---Registers an actor into the Xray system and optionally adds a listener for its state changes
+---@param Actor AActor The actor to make X-rayable
+---@param cb function Optional callback function for state changes (Instigator: [AHPlayerController](./controller.md), Target: [AActor](./actor.md), State: [XrayState](../global-variables/enums.md#xraystate))
+---@return UHXRayTargetActorComponent The X-ray component added to the actor
+function Xray:RegisterActor(Actor, cb) end
+
+---Unregisters an actor from the Xray system and removes its X-ray component
+---@param Actor AActor The actor to unregister
+---@return boolean true if actor was unregistered successfully
+function Xray:UnregisterActor(Actor) end
+
+---Sets scalar parameters for the X-ray outline material intensity
+---@param InnerlineIntensity? number Intensity of the inner line
+---@param OutlineIntensity? number Intensity of the outline
+---@return boolean true if intensities were set successfully
+function Xray:SetOutlineIntensity(InnerlineIntensity, OutlineIntensity) end
+
+---Sets color parameters for the X-ray outline material (standard colors)
+---@param HighlightColor FLinearColor|FColor Color for highlighted state (optional, accepts FLinearColor or FColor with 0-255 values)
+---@param SelectColor FLinearColor|FColor Color for selected state (optional, accepts FLinearColor or FColor with 0-255 values)
+---@return boolean true if colors were set successfully
+function Xray:SetOutlineColors(HighlightColor, SelectColor) end
+
+---Sets premium color parameters for the X-ray outline material (premium tier colors)
+---@param HighlightColor FLinearColor|FColor Color for highlighted state (premium tier, optional)
+---@param SelectColor FLinearColor|FColor Color for selected state (premium tier, optional)
+---@return boolean true if premium colors were set successfully
+function Xray:SetPremiumOutlineColors(HighlightColor, SelectColor) end
+
+---Sets the strength multiplier for the selected outline relative to the highlight outline
+---@param Multiplier number Strength of selected outline (1 = same as highlight)
+---@return boolean true if multiplier was set successfully
+function Xray:SetSelectionMultiplier(Multiplier) end
+
+---Gets the minimum required distance to outline X-ray target actors
+---@return number|boolean Distance in Unreal units, or false if Xray system is unavailable
+function Xray:GetDetectionDistance() end
+
+---Overrides the minimum required distance to outline X-ray target actors
+---@param NewDistance number New distance to set
+---@return boolean true on success, false if Xray system is unavailable
+function Xray:SetDetectionDistanceOverride(NewDistance) end
+
+---Gets the minimum required distance to focus on X-ray target actors to trigger additional events
+---@return number|boolean Distance in Unreal units, or false if Xray system is unavailable
+function Xray:GetMinFocusDistance() end
+
+---Overrides the minimum required distance to focus on X-ray target actors to trigger additional events
+---@param NewDistance number New distance to set
+---@return boolean true on success, false if Xray system is unavailable
+function Xray:SetMinFocusDistanceOverride(NewDistance) end
+
+---Gets the radius used for trace sphere to detect X-ray target actors
+---@return number|boolean Radius in Unreal units, or false if Xray system is unavailable
+function Xray:GetTraceRadius() end
+
+---Overrides the radius used for trace sphere to detect X-ray target actors
+---@param NewRadius number New radius to set
+---@return boolean true on success, false if Xray system is unavailable
+function Xray:SetTraceRadiusOverride(NewRadius) end
+
+---Gets the frequency (per second) used for traces to detect X-ray target actors
+---@return number|boolean Frequency (traces per second), or false if Xray system is unavailable
+function Xray:GetTraceFrequency() end
 
 ---Overrides the frequency used for traces to detect X-ray target actors
 ---@param Frequency number The number of traces per second

@@ -1,7 +1,8 @@
 ---@meta
 
----@alias APlayerController Controller
+---@alias AHPlayerController Controller
 ---@alias AActor Actor
+---@alias APlayerController Controller
 ---@alias FVector Vector
 ---@alias FVector2D Vector2D
 ---@alias FRotator Rotator
@@ -46,6 +47,9 @@ EModulationRouting = {}
 ---@class ESlateVisibility
 ESlateVisibility = {}
 
+---@class FComponentReference
+FComponentReference = {}
+
 ---@class FHitResult
 FHitResult = {}
 
@@ -67,6 +71,9 @@ UAudioBus = {}
 ---@class UDiscordActivity
 UDiscordActivity = {}
 
+---@class UHXRayTargetActorComponent
+UHXRayTargetActorComponent = {}
+
 ---@class ULyraInventoryItemInstance
 ULyraInventoryItemInstance = {}
 
@@ -75,6 +82,9 @@ UMaterialInstanceDynamic = {}
 
 ---@class UMaterialInterface
 UMaterialInterface = {}
+
+---@class UModularVehicleData
+UModularVehicleData = {}
 
 ---@class UObject
 UObject = {}

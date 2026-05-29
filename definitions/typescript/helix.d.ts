@@ -702,6 +702,14 @@ declare global {
    * The Animation class provides methods for controlling animations on actors in your game. As a static module, you access its methods directly without instantiation. The class supports playing and stopping animations with extensive customization through the [FHelixPlayAnimParams](#fhelixplayanimparams) struct.
    */
   interface Animation {
+    /**
+     * Plays the specificed animation or animation montage on a Target Actor with parameters.
+     */
+    Play(): void;
+    /**
+     * Stops the animation being played on the TargetActor.
+     */
+    Stop(): void;
   }
   const Animation: Animation;
 
@@ -731,6 +739,50 @@ declare global {
    * HELIX Cables are composed primarily of two Unreal Engine components: a [Cable](https://docs.unrealengine.com/en-US/API/Plugins/CableComponent/UCableComponent/index.html) and a [PhysicsConstraint](https://docs.unrealengine.com/en-US/InteractiveExperiences/Physics/Constraints/ConstraintsBlueprints/index.html). The first is used for visual purposes only and the second one gives the effective physical effects that are applied to each end of the Cable.
    */
   interface Cable {
+    /**
+     * Attaches the start of a cable to another actor
+     */
+    AttachStartTo(TargetActor: any, RelativeLocation: any, Socket: any): boolean;
+    /**
+     * Attaches the end of a cable to another actor
+     */
+    AttachEndTo(TargetActor: any, RelativeLocation: any, Socket: any): void;
+    /**
+     * Detaches the end of the cable from the actor
+     */
+    DetachEnd(): void;
+    /**
+     * Detaches the start of the cable from the actor
+     */
+    DetachStart(): void;
+    /**
+     * Sets the cable settings, like length
+     */
+    SetCableSettings(Length: any, Segments: any, SolverIterations: any): void;
+    /**
+     * Sets the vector of force to be applied to all particles in the cable
+     */
+    SetForces(Force: any, GravityScale: any): void;
+    /**
+     * Sets the angular limits for the cable
+     */
+    SetAngularLimits(Swing1Motion: any, Swing2Motion: any, TwistMotion: any, Swing1LimitAngle: any, Swing2LimitAngle: any, TwistLimitAngle: any): void;
+    /**
+     * Sets the linear limits for the cable
+     */
+    SetLinearLimits(XMotion: any, YMotion: any, ZMotion: any, Limit: any, Restitution: any, bUseSoftConstraint: any, Stiffness: any, Damping: any): void;
+    /**
+     * Sets the rendering settings for the cable
+     */
+    SetRenderingSettings(Width: any, NumberOfSides: any, TileMaterial: any): void;
+    /**
+     * Gets the actor that the start of the cable is attached to
+     */
+    GetAttachedStartTo(): Actor;
+    /**
+     * Gets the component referenced that the end of the cable is attached to
+     */
+    GetAttachedEndTo(): FComponentReference;
   }
 
   /**
@@ -1327,7 +1379,143 @@ declare global {
     /**
      * Sets the handbrake state for the vehicle.
      */
-    SetHandBrakeInput(enabled: any, state: any): void;
+    SetHandBrakeInput(enabled: any): void;
+    /**
+     * Sets the horn state for the vehicle.
+     */
+    Horn(state: any): void;
+    /**
+     * Holds the engine starter for a specified duration.
+     */
+    HoldStarter(startTime?: any): void;
+    /**
+     * Releases the engine starter.
+     */
+    ReleaseStarter(): void;
+    /**
+     * Stops the engine.
+     */
+    StopEngine(): void;
+    /**
+     * Sets the engine health.
+     */
+    SetEngineHealth(arg1: any): void;
+    /**
+     * Gets the engine/vehicle health.
+     */
+    GetEngineHealth(): number | any;
+    /**
+     * Adds fuel to the vehicle’s current fuel level.
+     */
+    AddFuel(arg1: any): void;
+    /**
+     * Sets the fuel level of the vehicle.
+     */
+    SetFuel(arg1: any): void;
+    /**
+     * Gets the current fuel ratio of the vehicle.
+     */
+    GetFuelRatio(): any;
+    /**
+     * Returns if the vehicle is currently in reverse gear.
+     */
+    IsInReverse(): any;
+    /**
+     * Gets the normalized engine RPM.
+     */
+    GetRPMRatio(): any;
+    /**
+     * Returns the total number of wheels on the vehicle.
+     */
+    GetNumberOfWheels(): any;
+    /**
+     * Returns how many wheels are currently touching the ground.
+     */
+    GetNumberOfWheelsTouchingGround(): any;
+    /**
+     * Returns how many drive wheels are drive wheels and touching the ground.
+     */
+    GetNumberOfDriveWheelsTouchingGround(): any;
+    /**
+     * Returns the mass per wheel.
+     */
+    GetMassPerWheel(): any;
+    /**
+     * Returns whether the vehicle is currently braking.
+     */
+    IsBraking(): any;
+    /**
+     * Controls whether the vehicle is allowed to go to sleep (physics idle).
+     */
+    SetCanSleep(enabled: any): void;
+    /**
+     * Forces the vehicle into or out of sleeping state.
+     */
+    SetSleeping(enabled: any): void;
+    /**
+     * Applies airborne physics behavior once (used when the vehicle is in the air).
+     */
+    ApplyAirbornePhysics(): void;
+    /**
+     * Returns the vehicle’s setup data.
+     */
+    GetSetup(): UModularVehicleData | any;
+    /**
+     * Returns the wheels on the vehicle.
+     */
+    GetWheels(): any;
+    /**
+     * Updates vehicle components with additional wheels.
+     */
+    UpdateComponents(additionalWheels: any): void;
+    /**
+     * Requests a direct move towards a velocity (AI/navigation helper).
+     */
+    RequestDirectMove(moveVelocity: any, forceMaxSpeed?: any): void;
+    /**
+     * Requests movement through a new move input vector (AI/navigation helper).
+     */
+    RequestPathMove(inputVector: any): void;
+    /**
+     * Stops applying further movement (usually zeroes acceleration).
+     */
+    StopActiveMovement(): void;
+    /**
+     * Stops movement immediately but continues following the current navigation path.
+     */
+    StopMovementKeepPathing(): void;
+    /**
+     * Sets replicated cosmetic data on the server.
+     */
+    SetCosmeticDataOnServer(data: any): void;
+    /**
+     * Whether the vehicle is considered flying.
+     */
+    IsFlying(): any;
+    /**
+     * Whether the vehicle is falling.
+     */
+    IsFalling(): any;
+    /**
+     * Whether the vehicle is moving on the ground.
+     */
+    IsMovingOnGround(): any;
+    /**
+     * Whether the vehicle is swimming (moving through fluid).
+     */
+    IsSwimming(): any;
+    /**
+     * Whether the nav movement considers the vehicle “crouching” (rare for vehicles, but exposed).
+     */
+    IsCrouching(): any;
+    /**
+     * Gets the current velocity used by nav movement.
+     */
+    GetVelocityForNavMovement(): any;
+    /**
+     * Gets the maximum speed used for navigation.
+     */
+    GetMaxSpeedForNavMovement(): any;
     /**
      * Sets the right indicator/blinker state.
      */
@@ -1335,7 +1523,59 @@ declare global {
     /**
      * Sets the left indicator/blinker state.
      */
-    SetLeftIndicator(arg1: any, arg2: any, Value: any, Value: any, Value: any, Value: any, NewState: any, arg3: any, arg4: any, arg5: any, NewColor: any, NewColor: any, NewColor: any, Speed: any): void;
+    SetLeftIndicator(arg1: any): void;
+    /**
+     * Sets the reverse light state.
+     */
+    SetReverseLight(arg1: any): void;
+    /**
+     * Sets the red light intensity (e.g. emergency light).
+     */
+    SetRedLightIntensity(Value: any): void;
+    /**
+     * Sets overall light emissive strength.
+     */
+    SetLightsEmissiveStrength(Value: any): void;
+    /**
+     * Sets indicator light intensity.
+     */
+    SetIndicatorLightsIntensity(Value: any): void;
+    /**
+     * Sets indicator blink animation speed.
+     */
+    SetIndicatorAnimationSpeed(Value: any): void;
+    /**
+     * Sets the hazard lights state.
+     */
+    SetHazardLight(NewState: any): void;
+    /**
+     * Sets the brake light state manually.
+     */
+    SetBrakeLight(arg1: any): void;
+    /**
+     * Toggles the siren state if a siren component is present.
+     */
+    SetSirenState(arg1: any): void;
+    /**
+     * Sets siren light emission strength.
+     */
+    SetSirenEmissionStrength(arg1: any): void;
+    /**
+     * Sets the siren red color.
+     */
+    SetSirenRedColor(NewColor: any): void;
+    /**
+     * Sets the siren blue color.
+     */
+    SetSirenBlueColor(NewColor: any): void;
+    /**
+     * Sets the siren base color.
+     */
+    SetSirenBaseColor(NewColor: any): void;
+    /**
+     * Sets the siren animation speed.
+     */
+    SetSirenAnimationSpeed(Speed: any): void;
   }
 
   /**
@@ -2046,6 +2286,30 @@ declare global {
    * WebUI is a class that creates and manages web-based user interfaces within an application. It allows developers to display web content (URLs or HTML) as interactive widgets with full browser functionality.
    */
   interface WebUI {
+    /**
+     * Brings the interface to the top of the UI stack
+     */
+    BringToFront(): void;
+    /**
+     * Sets the Z-Index for the UI in the stack
+     */
+    SetStackOrder(order: number): void;
+    /**
+     * Sets what type of input the UI receives
+     */
+    SetInputMode(arg1: any, arg2: any, arg3: any): void;
+    /**
+     * Registers a Lua event by name with args
+     */
+    RegisterEventHandler(eventName: string, function_: ((...args: any[]) => any), callback: any): void;
+    /**
+     * Sends an event by name to JS with args through message events
+     */
+    SendEvent(eventName: string, payload: any): void;
+    /**
+     * Deactivates and destroys the WebUI Instance
+     */
+    Destroy(): void;
   }
 
   /**
@@ -2110,6 +2374,66 @@ declare global {
    * Xray is a static class that provides methods to manipulate and hook into the native Xray system used to outline actors in the game world. It provides detection, highlighting, and selection of actors with customizable outline colors and intensities. Xray listeners can be implemented to facilitate gameplay features, such as showing UI during Xray interactions.
    */
   interface Xray {
+    /**
+     * Registers a listener for generic Xray events that triggers when any actor's X-ray state changes
+     */
+    RegisterListener(cb: ((...args: any[]) => any)): boolean;
+    /**
+     * Removes all registered Xray listeners
+     */
+    RemoveListeners(): boolean;
+    /**
+     * Registers an actor into the Xray system and optionally adds a listener for its state changes
+     */
+    RegisterActor(Actor: AActor, cb: ((...args: any[]) => any)): UHXRayTargetActorComponent;
+    /**
+     * Unregisters an actor from the Xray system and removes its X-ray component
+     */
+    UnregisterActor(Actor: AActor): boolean;
+    /**
+     * Sets scalar parameters for the X-ray outline material intensity
+     */
+    SetOutlineIntensity(InnerlineIntensity?: number, OutlineIntensity?: number): boolean;
+    /**
+     * Sets color parameters for the X-ray outline material (standard colors)
+     */
+    SetOutlineColors(HighlightColor: FLinearColor | FColor, SelectColor: FLinearColor | FColor): boolean;
+    /**
+     * Sets premium color parameters for the X-ray outline material (premium tier colors)
+     */
+    SetPremiumOutlineColors(HighlightColor: FLinearColor | FColor, SelectColor: FLinearColor | FColor): boolean;
+    /**
+     * Sets the strength multiplier for the selected outline relative to the highlight outline
+     */
+    SetSelectionMultiplier(Multiplier: number): boolean;
+    /**
+     * Gets the minimum required distance to outline X-ray target actors
+     */
+    GetDetectionDistance(): number | boolean;
+    /**
+     * Overrides the minimum required distance to outline X-ray target actors
+     */
+    SetDetectionDistanceOverride(NewDistance: number): boolean;
+    /**
+     * Gets the minimum required distance to focus on X-ray target actors to trigger additional events
+     */
+    GetMinFocusDistance(): number | boolean;
+    /**
+     * Overrides the minimum required distance to focus on X-ray target actors to trigger additional events
+     */
+    SetMinFocusDistanceOverride(NewDistance: number): boolean;
+    /**
+     * Gets the radius used for trace sphere to detect X-ray target actors
+     */
+    GetTraceRadius(): number | boolean;
+    /**
+     * Overrides the radius used for trace sphere to detect X-ray target actors
+     */
+    SetTraceRadiusOverride(NewRadius: number): boolean;
+    /**
+     * Gets the frequency (per second) used for traces to detect X-ray target actors
+     */
+    GetTraceFrequency(): number | boolean;
     /**
      * Overrides the frequency used for traces to detect X-ray target actors
      */
@@ -2337,6 +2661,7 @@ declare global {
   interface EModulationDestination {}
   interface EModulationRouting {}
   interface ESlateVisibility {}
+  interface FComponentReference {}
   interface FHitResult {}
   interface FQuartzQuantizationBoundary {}
   interface FSoundAttenuationSettings {}
@@ -2344,9 +2669,11 @@ declare global {
   interface UAnimMontage {}
   interface UAudioBus {}
   interface UDiscordActivity {}
+  interface UHXRayTargetActorComponent {}
   interface ULyraInventoryItemInstance {}
   interface UMaterialInstanceDynamic {}
   interface UMaterialInterface {}
+  interface UModularVehicleData {}
   interface UObject {}
   interface UQuartzClockHandle {}
   interface USceneComponent {}
@@ -2359,8 +2686,9 @@ declare global {
   interface UTexture {}
   interface UWidget {}
 
-  type APlayerController = Controller;
+  type AHPlayerController = Controller;
   type AActor = Actor;
+  type APlayerController = Controller;
   type FVector = Vector;
   type FVector2D = Vector2D;
   type FRotator = Rotator;

@@ -10,7 +10,7 @@ IntelliSense, diagnostics, annotations and auto-completion for **[Helix](https:/
   full auto-completion, hover docs, signature help, and diagnostics for the Helix API.
 - **Coverage** of the documented Helix API surface:
   - **36 classes** (`Actor`, `HPlayer`, `HVehicle`, `Timer`, `Trace`, `WebUI`, …) with inheritance.
-  - **443 functions** with typed parameters and return values.
+  - **520+ functions** with typed parameters and return values.
   - **10 structs** (`Vector`, `Rotator`, `Quat`, `Transform`, `Color`, …) with constructors and constants.
   - **19 enums** (`LightType`, `TraceMode`, `CollisionChannel`, …).
   - Global "shortcut" functions (`GetAllPlayers`, `GetEntityCoords`, …).

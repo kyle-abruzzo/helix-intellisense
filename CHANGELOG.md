@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] - 2026-05-29
+
+- Parser now handles H4 (`####`) method headings and non-backticked method
+  names, recovering methods on classes like HVehicle, Cable, and WebUI.
+- Coverage increased to 36 classes and 520+ functions.
+
 ## [0.1.0] - 2026-05-29
 
 Initial release.
