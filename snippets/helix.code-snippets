@@ -1,0 +1,60 @@
+{
+  "Helix: Timer interval": {
+    "scope": "lua",
+    "prefix": "hxinterval",
+    "body": [
+      "local ${1:handle} = Timer.SetInterval(function()",
+      "\t$0",
+      "end, ${2:1000})"
+    ],
+    "description": "Create a repeating Helix timer"
+  },
+  "Helix: Timer timeout": {
+    "scope": "lua",
+    "prefix": "hxtimeout",
+    "body": [
+      "Timer.SetTimeout(function()",
+      "\t$0",
+      "end, ${1:1000})"
+    ],
+    "description": "Run a callback after a delay"
+  },
+  "Helix: Next tick": {
+    "scope": "lua",
+    "prefix": "hxnexttick",
+    "body": ["Timer.SetNextTick(function()", "\t$0", "end)"],
+    "description": "Run a callback on the next engine tick"
+  },
+  "Helix: Iterate players": {
+    "scope": "lua",
+    "prefix": "hxplayers",
+    "body": [
+      "for _, ${1:player} in ipairs(GetAllPlayers()) do",
+      "\t$0",
+      "end"
+    ],
+    "description": "Loop over all players in the world"
+  },
+  "Helix: Spawn actor": {
+    "scope": "lua",
+    "prefix": "hxspawn",
+    "body": [
+      "local ${1:actor} = HWorld:SpawnActor(",
+      "\tUE.AActor,",
+      "\t${2:Transform(Vector(0, 0, 0))},",
+      "\tUE.ESpawnActorCollisionHandlingMethod.AlwaysSpawn",
+      ")"
+    ],
+    "description": "Spawn an actor into the world"
+  },
+  "Helix: HelixJS player health": {
+    "scope": "javascript,typescript",
+    "prefix": "hxonhealth",
+    "body": [
+      "Helix.Player.onHealthChanged((oldHealth, newHealth) => {",
+      "\t$0",
+      "})"
+    ],
+    "description": "Listen for HelixJS player health changes"
+  }
+}

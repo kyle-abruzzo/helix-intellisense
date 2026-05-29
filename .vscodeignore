@@ -1,0 +1,10 @@
+.vscode/**
+.gitignore
+src/**
+generator/**
+tsconfig.json
+node_modules/**
+**/*.map
+**/*.ts
+!definitions/typescript/helix.d.ts
+.helix/**

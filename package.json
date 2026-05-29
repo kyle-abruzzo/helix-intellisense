@@ -1,0 +1,125 @@
+{
+  "name": "helix-intellisense",
+  "displayName": "Helix (Hypersonic) IntelliSense",
+  "description": "IntelliSense, diagnostics, annotations and auto-completion for Helix (helixgame.com) scripting in Lua and TypeScript/JavaScript. Not authored, published, sponsored, nor endorsed by Hypersonic Laboratories.",
+  "version": "0.1.0",
+  "publisher": "kyle-abruzzo",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters"
+  ],
+  "keywords": [
+    "helix",
+    "helixgame",
+    "hypersonic",
+    "lua",
+    "typescript",
+    "intellisense",
+    "gamedev"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kyle-abruzzo/helix-intellisense"
+  },
+  "bugs": {
+    "url": "https://github.com/kyle-abruzzo/helix-intellisense/issues"
+  },
+  "extensionDependencies": [
+    "sumneko.lua"
+  ],
+  "activationEvents": [
+    "onLanguage:lua",
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "workspaceContains:**/*.lua",
+    "workspaceContains:**/Content/Script/**"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "lua",
+        "path": "./snippets/helix.code-snippets"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/helix.code-snippets"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/helix.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "helix.enable",
+        "title": "Enable IntelliSense for this Workspace",
+        "category": "Helix"
+      },
+      {
+        "command": "helix.openApiDocs",
+        "title": "Open API Documentation",
+        "category": "Helix"
+      },
+      {
+        "command": "helix.initProject",
+        "title": "Initialize Helix Script Project",
+        "category": "Helix"
+      }
+    ],
+    "configuration": {
+      "title": "Helix IntelliSense",
+      "properties": {
+        "helix.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically configure the Lua/TypeScript language services with Helix definitions when a Helix project is detected."
+        },
+        "helix.luaVersion": {
+          "type": "string",
+          "enum": [
+            "Lua 5.4",
+            "LuaJIT"
+          ],
+          "default": "Lua 5.4",
+          "description": "Lua runtime version reported to the language server."
+        },
+        "helix.scriptRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "${workspaceFolder}/Content/Script"
+          ],
+          "description": "Workspace-relative folders that contain your Helix Lua scripts. Added to the Lua language server library."
+        },
+        "helix.injectTypeScriptTypes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inject Helix TypeScript/JavaScript type definitions (helix.d.ts) into the workspace for IntelliSense."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "build": "npm run gen && tsc -p ./tsconfig.json",
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json",
+    "gen": "node generator/index.mjs --docs ../assets/helix-documentation-development/docs",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}
